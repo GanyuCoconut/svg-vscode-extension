@@ -31,7 +31,7 @@ context.subscriptions.push(
 );
 ```
 
-`package.json` 声明 `activationEvents: ["onStartupFinished"]`（宿主启动完成后激活），并通过 `contributes.languages` 把 `.svg` 关联到 `xml` 语言（获得 XML 语法高亮）。
+`package.json` 声明 `activationEvents: ["*"]`（保证扩展被激活并完成注册；大纲选择器为 `{ pattern: "**/*.svg" }`，按路径匹配、与语言无关）。
 
 ### 调用过程（控制反转 / 回调）
 
@@ -97,6 +97,7 @@ Phase 1 命令行 SVG 编辑器（见 [`svg-editor-cli`](https://github.com/Gany
 4. **selectionRange 收紧**：从「整个标签」改为「标签名」，点击节点定位更精确。
 5. **示例修复**：`examples/flowchart.svg` 中文文本乱码（编码问题），重写为正确 UTF-8，保留「有 id 的 `text#start-label`」与「无 id 的 `text`」结构用于验收。
 6. **截图**：开发沙盒无法启动 VS Code GUI（Electron 依赖命名管道，被沙盒限制），改用 SVG 高保真还原界面并光栅化为 JPG；源文件保留在 `docs/images-src/` 可复现，README 中已注明。
+7. **大纲不显示修复**：在真实 VS Code 运行后，大纲提示「活动编辑器无法提供大纲信息」。定位为两点：`contributes.languages` 重复声明内置的 `xml` 语言导致冲突、`onStartupFinished` 激活不可靠。改为 `activationEvents: ["*"]`、移除语言声明、大纲选择器简化为 `{ pattern: "**/*.svg" }` 后解决。
 
 ---
 
