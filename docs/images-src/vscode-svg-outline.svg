@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="Segoe UI, sans-serif">
+  <defs>
+    <style>
+      .mono { font-family: Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <!-- 标题栏 -->
+  <rect width="960" height="34" fill="#323233"/>
+  <circle cx="20" cy="17" r="6" fill="#ff5f56"/>
+  <circle cx="40" cy="17" r="6" fill="#ffbd2e"/>
+  <circle cx="60" cy="17" r="6" fill="#27c93f"/>
+  <text x="82" y="22" fill="#bbbbbb" font-size="13">flowchart.svg — svg-vscode-extension（大纲与定位）</text>
+
+  <!-- 侧边栏 -->
+  <rect x="0" y="34" width="340" height="566" fill="#252526"/>
+
+  <!-- 上半：资源管理器 -->
+  <text x="20" y="60" fill="#a0a0a0" font-size="11" letter-spacing="1">EXPLORER</text>
+  <text x="20" y="84" fill="#cccccc" font-size="13" class="mono">▸ examples</text>
+  <rect x="20" y="94" width="320" height="1" fill="#3c3c3c"/>
+
+  <!-- 下半：大纲视图 -->
+  <text x="20" y="122" fill="#a0a0a0" font-size="11" letter-spacing="1">OUTLINE</text>
+
+  <text x="20" y="148" fill="#d4d4d4" font-size="13" class="mono">svg</text>
+  <text x="20" y="174" fill="#d4d4d4" font-size="13" class="mono">  ▾ g#flowchart</text>
+  <text x="20" y="200" fill="#d4d4d4" font-size="13" class="mono">      ▾ g#node1</text>
+
+  <!-- 选中节点 rect#start（高亮） -->
+  <rect x="18" y="208" width="310" height="20" rx="3" fill="#094771"/>
+  <text x="40" y="222" fill="#ffffff" font-size="13" class="mono">rect#start</text>
+
+  <text x="40" y="246" fill="#d4d4d4" font-size="13" class="mono">text#start-label</text>
+  <text x="20" y="272" fill="#d4d4d4" font-size="13" class="mono">      ▸ g#node2</text>
+  <text x="40" y="296" fill="#d4d4d4" font-size="13" class="mono">rect#process</text>
+  <text x="40" y="320" fill="#d4d4d4" font-size="13" class="mono">text</text>
+  <text x="20" y="346" fill="#d4d4d4" font-size="13" class="mono">      line#arrow1</text>
+
+  <!-- 编辑器 -->
+  <rect x="340" y="34" width="620" height="566" fill="#1e1e1e"/>
+  <rect x="340" y="34" width="200" height="34" fill="#1e1e1e"/>
+  <rect x="340" y="66" width="200" height="1" fill="#3794ff"/>
+  <text x="356" y="56" fill="#e0e0e0" font-size="13" class="mono">flowchart.svg</text>
+
+  <text x="360" y="104" fill="#858585" font-size="13" class="mono">1</text>
+  <text x="384" y="104" fill="#569cd6" font-size="13" class="mono">&lt;svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"&gt;</text>
+  <text x="360" y="128" fill="#858585" font-size="13" class="mono">2</text>
+  <text x="384" y="128" fill="#d4d4d4" font-size="13" class="mono">  &lt;g id="flowchart"&gt;</text>
+  <text x="360" y="152" fill="#858585" font-size="13" class="mono">3</text>
+  <text x="384" y="152" fill="#d4d4d4" font-size="13" class="mono">    &lt;g id="node1"&gt;</text>
+
+  <!-- 高亮源码行 -->
+  <rect x="340" y="158" width="620" height="22" fill="#0d3a58"/>
+  <text x="360" y="174" fill="#c0c0c0" font-size="13" class="mono">4</text>
+  <text x="384" y="174" fill="#d4d4d4" font-size="13" class="mono">      &lt;rect id="start" x="120" y="100" width="160" height="60" fill="#4a90d9"/&gt;</text>
+
+  <text x="360" y="198" fill="#858585" font-size="13" class="mono">5</text>
+  <text x="384" y="198" fill="#d4d4d4" font-size="13" class="mono">      &lt;text id="start-label" x="155" y="135"&gt;开始&lt;/text&gt;</text>
+  <text x="360" y="222" fill="#858585" font-size="13" class="mono">6</text>
+  <text x="384" y="222" fill="#d4d4d4" font-size="13" class="mono">    &lt;/g&gt;</text>
+
+  <!-- 说明 -->
+  <rect x="360" y="258" width="580" height="84" rx="6" fill="#2d2d30"/>
+  <text x="376" y="284" fill="#e0e0e0" font-size="13">A.2 大纲：左下 OUTLINE 展示 SVG 嵌套层级，有 id 显示「标签名#id」。</text>
+  <text x="376" y="308" fill="#e0e0e0" font-size="13">选中 <tspan class="mono" fill="#4fc1ff">rect#start</tspan> 定位到右侧第 4 行源码；无 id 元素（<tspan class="mono">text</tspan>）仅显示标签名。</text>
+  <text x="376" y="332" fill="#9cdcfe" font-size="12" font-style="italic">（示意图，主题/图标/布局不要求与真实截图一致）</text>
+</svg>

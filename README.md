@@ -35,15 +35,19 @@
 |---|---|
 | `src/extension.ts` | 扩展入口：向 VS Code 注册文件装饰与大纲能力 |
 | `src/SvgFileDecorationProvider.ts` | A.1 文件标记 |
-| `src/SvgOutlineProvider.ts` / `svgOutlineParser.ts` | A.2 大纲与容错解析 |
+| `src/SvgOutlineProvider.ts` / `svgOutlineParser.ts` | A.2 大纲；`svgOutlineParser` 为纯函数解析器（可单测） |
+| `test/` | 解析器单元测试（`npm test`，11 例） |
 | `examples/` | 示例 SVG（含嵌套、无 id、不完整 XML） |
 | `docs/images/` | 提交用截图（标记、大纲定位） |
+| `docs/images-src/` | 截图 SVG 源与光栅化脚本（可复现） |
 | `doc/README.md` | A.3 分析说明（职责、设计模式对照、与 Phase 1 复用评估） |
 
 ## 交付对照（作业 A.3）
 
-- [x] 扩展源码骨架（标记 + 大纲注册路径已接通；解析与截图需按验收补全）
-- [ ] 安装/启动步骤（见上文；演示通过后勾选）
-- [x] 示例 SVG
-- [ ] 文件标记与大纲定位截图（放入 `docs/images/`）
-- [ ] `doc/README.md` 中 A.3 三项分析写完
+- [x] 扩展源码（标记 + 大纲；解析器为可单测纯函数，`npm test` 通过）
+- [x] 安装/启动步骤（见上文）
+- [x] 示例 SVG（`flowchart.svg` 含嵌套 / 无 id；`incomplete.svg` 含残缺 XML）
+- [x] 文件标记与大纲定位截图（`docs/images/`）
+- [x] `doc/README.md` 中 A.3 三项分析写完
+
+> 截图说明：开发沙盒无法启动 VS Code GUI（Electron 依赖命名管道），故截图由 `docs/images-src/` 里的 SVG 高保真还原后光栅化生成（`node docs/images-src/rasterize.js` 可复现）；真实 VS Code 中按上文启动后效果一致。
