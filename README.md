@@ -52,4 +52,4 @@
 - [x] 文件标记与大纲定位截图（`docs/images/`）
 - [x] `doc/README.md` 中 A.3 三项分析写完
 
-> 截图说明：开发沙盒无法启动 VS Code GUI（Electron 依赖命名管道），故截图由 `docs/images-src/` 里的 SVG 高保真还原后光栅化生成（`node docs/images-src/rasterize.js` 可复现）；真实 VS Code 中按上文启动后效果一致。
+> 截图说明：`vscode-svg-outline.jpg` 为真实运行截图；`vscode-svg-badge.jpg` 因开发沙盒无法启动 VS Code GUI（Electron 依赖命名管道），由 `docs/images-src/` 里的 SVG 高保真还原后光栅化生成（`node docs/images-src/rasterize.js` 可复现）。

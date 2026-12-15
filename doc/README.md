@@ -97,7 +97,7 @@ Phase 1 命令行 SVG 编辑器（见 [`svg-editor-cli`](https://github.com/Gany
 3. **残缺 XML 策略取舍**：原实现「容忍不匹配、弹出到匹配标签、保留部分树」；改为「结构失衡即返回 `null` → 清空大纲」。理由：更可预测、与「允许暂时清空大纲」一致，且便于断言测试。
 4. **selectionRange 收紧**：从「整个标签」改为「标签名」，点击节点定位更精确。
 5. **示例修复**：`examples/flowchart.svg` 中文文本乱码（编码问题），重写为正确 UTF-8，保留「有 id 的 `text#start-label`」与「无 id 的 `text`」结构用于验收。
-6. **截图**：开发沙盒无法启动 VS Code GUI（Electron 依赖命名管道，被沙盒限制），改用 SVG 高保真还原界面并光栅化为 JPG；源文件保留在 `docs/images-src/` 可复现，README 中已注明。
+6. **截图**：`vscode-svg-outline.jpg` 为真实运行截图；`vscode-svg-badge.jpg` 因开发沙盒无法启动 VS Code GUI（Electron 依赖命名管道，被沙盒限制），改用 SVG 高保真还原界面并光栅化为 JPG；源文件保留在 `docs/images-src/` 可复现，README 中已注明。
 7. **大纲不显示排查**：在真实 VS Code 运行后，大纲提示「活动编辑器无法提供大纲信息」。先排查出扩展激活/语言声明的问题（`contributes.languages` 重复声明内置 `xml`、`onStartupFinished` 不够可靠），改为 `activationEvents: ["*"]`、移除语言声明、大纲选择器简化为 `{ pattern: "**/*.svg" }`。进一步发现：VS Code 1.97+ 默认把 `.svg` 当作**图像预览**打开，而大纲只对文本编辑器生效；于是补充 `workbench.editorAssociations` 工作区配置（默认文本编辑器）与 README 说明，并拒绝“图像预览下应有大纲”的错误预期。
 
 ---
