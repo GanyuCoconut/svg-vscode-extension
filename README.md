@@ -29,6 +29,8 @@
    - 点击大纲节点会定位到源码；
    - 打开或编辑 `incomplete.svg` 时扩展不崩溃（大纲可为空）。
 
+> **注意（VS Code 1.97+ 的 SVG 图像预览）**：VS Code 1.97 起默认把 `.svg` 当作「图像预览」打开，而**大纲只对文本编辑器生效**。如果标签页显示「图像预览」，请右键该文件 →「打开方式」→「文本编辑器」，或在命令面板（`F1`）运行 **View: Reopen Editor With Text Editor**。本仓库已在 `.vscode/settings.json` 和 `examples/.vscode/settings.json` 中配置 `"workbench.editorAssociations": { "*.svg": "default" }`，用 VS Code 打开本仓库或 `examples` 文件夹时会默认走文本编辑器。
+
 ## 目录说明
 
 | 路径 | 做什么 |

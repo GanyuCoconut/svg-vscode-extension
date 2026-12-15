@@ -84,6 +84,7 @@ Phase 1 命令行 SVG 编辑器（见 [`svg-editor-cli`](https://github.com/Gany
 | 编辑更新 | 改 SVG 后大纲刷新 | VSCode 在文档变化后自动重新回调 provider（宿主机制） |
 | 不完整 XML | 大纲清空、扩展不崩溃 | 单测 `incomplete-unclosed-null` / `mismatch-close-null` / `unterminated-lt-null` + 打开 `examples/incomplete.svg` |
 | 文件标记 | 仅 `.svg` 旁有 `[]`，目录/普通文件无 | 截图 `docs/images/vscode-svg-badge.jpg` |
+| SVG 图像预览 | VS Code 1.97+ 默认把 `.svg` 当作图像预览打开；此时大纲为空属正常，需切到**文本编辑器** | 仓库 `.vscode/settings.json` / `examples/.vscode/settings.json` 配置 `workbench.editorAssociations`；README「注意」一节 |
 
 **测试**：`npm test` 覆盖嵌套分组、无 id 元素、注释/声明跳过、单/双引号 id、不完整 XML（未闭合 / 不匹配 / 未终止 `<`）与源码偏移断言，**11 passed, 0 failed**。
 
@@ -97,7 +98,7 @@ Phase 1 命令行 SVG 编辑器（见 [`svg-editor-cli`](https://github.com/Gany
 4. **selectionRange 收紧**：从「整个标签」改为「标签名」，点击节点定位更精确。
 5. **示例修复**：`examples/flowchart.svg` 中文文本乱码（编码问题），重写为正确 UTF-8，保留「有 id 的 `text#start-label`」与「无 id 的 `text`」结构用于验收。
 6. **截图**：开发沙盒无法启动 VS Code GUI（Electron 依赖命名管道，被沙盒限制），改用 SVG 高保真还原界面并光栅化为 JPG；源文件保留在 `docs/images-src/` 可复现，README 中已注明。
-7. **大纲不显示修复**：在真实 VS Code 运行后，大纲提示「活动编辑器无法提供大纲信息」。定位为两点：`contributes.languages` 重复声明内置的 `xml` 语言导致冲突、`onStartupFinished` 激活不可靠。改为 `activationEvents: ["*"]`、移除语言声明、大纲选择器简化为 `{ pattern: "**/*.svg" }` 后解决。
+7. **大纲不显示排查**：在真实 VS Code 运行后，大纲提示「活动编辑器无法提供大纲信息」。先排查出扩展激活/语言声明的问题（`contributes.languages` 重复声明内置 `xml`、`onStartupFinished` 不够可靠），改为 `activationEvents: ["*"]`、移除语言声明、大纲选择器简化为 `{ pattern: "**/*.svg" }`。进一步发现：VS Code 1.97+ 默认把 `.svg` 当作**图像预览**打开，而大纲只对文本编辑器生效；于是补充 `workbench.editorAssociations` 工作区配置（默认文本编辑器）与 README 说明，并拒绝“图像预览下应有大纲”的错误预期。
 
 ---
 
