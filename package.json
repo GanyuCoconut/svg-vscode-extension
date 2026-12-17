@@ -11,23 +11,14 @@
     "Other"
   ],
   "activationEvents": [
-    "onStartupFinished"
+    "*"
   ],
   "main": "./out/extension.js",
-  "contributes": {
-    "languages": [
-      {
-        "id": "xml",
-        "extensions": [
-          ".svg"
-        ]
-      }
-    ]
-  },
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
+    "test": "tsc -p tsconfig.test.json && node out-test/test/svgOutlineParser.test.js",
     "lint": "tsc --noEmit"
   },
   "devDependencies": {

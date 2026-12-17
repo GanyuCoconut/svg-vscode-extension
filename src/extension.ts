@@ -16,7 +16,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const outlineProvider = new SvgOutlineProvider();
   context.subscriptions.push(
     vscode.languages.registerDocumentSymbolProvider(
-      [{ language: "xml", pattern: "**/*.svg" }, { pattern: "**/*.svg" }],
+      { pattern: "**/*.svg" },
       outlineProvider
     )
   );
